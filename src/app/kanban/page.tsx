@@ -1,9 +1,5 @@
-import Creature from "@/components/Creature";
+import { KanbanForm } from '@/components/kanban-form'
 
-export default function Kanban() {
-  return (
-    <main className="relative w-screen h-screen bg-white overflow-hidden">
-      <Creature />
-    </main>
-  );
+export default function KanbanPage() {
+  return <KanbanForm />
 }
