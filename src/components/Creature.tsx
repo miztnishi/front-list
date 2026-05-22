@@ -9,6 +9,37 @@ export default function Creature() {
     targetX: 300,
     targetY: 300,
   });
+  const [mouse, setMouse] = useState({
+    x: 0,
+    y: 0,
+  });
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMouse({
+        x: e.clientX,
+        y: e.clientY,
+      });
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, []);
+
+  const centerX = pos.x + 40;
+  const centerY = pos.y + 40;
+
+  const dx = mouse.x - centerX;
+  const dy = mouse.y - centerY;
+
+  const angle = Math.atan2(dy, dx);
+
+  const distance = 4;
+
+  const eyeX = Math.cos(angle) * distance;
+  const eyeY = Math.sin(angle) * distance;
 
   // ランダムに目的地を変える
   useEffect(() => {
@@ -33,7 +64,8 @@ export default function Creature() {
 
     const animate = () => {
       setPos((prev) => {
-        const speed = 0.02;
+        const speed = 0.005;
+        // const speed = 0;
 
         const nextX = prev.x + (prev.targetX - prev.x) * speed;
         const nextY = prev.y + (prev.targetY - prev.y) * speed;
@@ -69,11 +101,25 @@ export default function Creature() {
   return (
     <div
       onClick={runAway}
-      className="absolute w-20 h-20 rounded-full bg-black cursor-pointer animate-breathe"
+      className="face absolute w-20 h-20 rounded-full bg-black cursor-pointer animate-breathe"
       style={{
         left: pos.x,
         top: pos.y,
       }}
-    />
+    >
+      <div className="absolute w-5 h-5 rounded-full bg-white top-5 left-4">
+        <div
+          className="absolute w-2 h-2 rounded-full bg-black top-1.5 left-1.5"
+          style={{ transform: `translate(${eyeX}px, ${eyeY}px)` }}
+        />
+      </div>
+
+      <div className="absolute w-5 h-5 rounded-full bg-white top-5 right-4">
+        <div
+          className="absolute w-2 h-2 rounded-full bg-black top-1.5 left-1.5"
+          style={{ transform: `translate(${eyeX}px, ${eyeY}px)` }}
+        />
+      </div>
+    </div>
   );
 }
